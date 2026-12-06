@@ -14,7 +14,7 @@ import pyodbc
 import re
 import psycopg
 from psycopg.rows import dict_row
-
+#%%
 
 st.set_page_config(page_title="Gestão de Almoxarifado", page_icon="📦", layout="wide")
 
@@ -1169,12 +1169,8 @@ def popup_separacao(request_id):
 
 
 @st.cache_data
-def load_df_excel(path2, text):
-    script_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), f'{path2}')
-    # st.write(script_dir)
-    file_path = glob.glob(os.path.join(script_dir, f'{text}*'))[0]
-    # st.write(file_path)
-    df = pd.read_excel(file_path, engine='openpyxl')#, sheet_name='Sheet1'a
+def load_df_excel(url):
+    df = pd.read_excel(url, engine="openpyxl")
     return df
 
 
@@ -1211,12 +1207,18 @@ init_db()
 # ekko = load_df_excel('scripts', 'ekko_b')
 # ekpo = load_df_excel('scripts', 'ekpo_b')
 # eban = load_df_excel('scripts', 'eban_b')
-dfMARD = "https://raw.githubusercontent.com/iCreamble/AlmoxAPP/main/Dados/mard_base.xlsx"
-dfMB52 = "https://raw.githubusercontent.com/iCreamble/AlmoxAPP/main/Dados/mb52_base.xlsx"
-dfusers = "https://raw.githubusercontent.com/iCreamble/AlmoxAPP/main/Dados/SIG_Users.xlsx"
-ekko = "https://raw.githubusercontent.com/iCreamble/AlmoxAPP/main/Dados/ekko_base.xlsx"
-ekpo = "https://raw.githubusercontent.com/iCreamble/AlmoxAPP/main/Dados/ekpo_base.xlsx"
-eban = "https://raw.githubusercontent.com/iCreamble/AlmoxAPP/main/Dados/eban_base.xlsx"
+urlmard = "https://github.com/iCreamble/almoxapp/raw/refs/heads/main/mard_base.xlsx"
+urlmb52 = "https://github.com/iCreamble/almoxapp/raw/refs/heads/main/mb52_base.xlsx"
+urlusers = "https://github.com/iCreamble/almoxapp/raw/refs/heads/main/SIG_Users.xlsx"
+urlekko = "https://github.com/iCreamble/almoxapp/raw/refs/heads/main/ekko_base.xlsx"
+urlekpo = "https://github.com/iCreamble/almoxapp/raw/refs/heads/main/ekpo_base.xlsx"
+urleban = "https://github.com/iCreamble/almoxapp/raw/refs/heads/main/eban_base.xlsx"
+dfMARD = load_df_excel(urlmard)
+dfMB52 = load_df_excel(urlmb52)
+dfusers = load_df_excel(urlusers)
+ekko = load_df_excel(urlekko)
+ekpo = load_df_excel(urlekpo)
+eban = load_df_excel(urleban)
 
 
 pedidos = juntar_ekpo_ekko(ekko, ekpo)
