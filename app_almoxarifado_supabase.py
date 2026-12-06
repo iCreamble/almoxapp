@@ -1205,12 +1205,19 @@ def agreg_batches(dfmerge):
 
 
 init_db()
-dfMARD = load_df_excel('scripts', 'mard_b')
-dfMB52 = load_df_excel('scripts', 'mb52_b')
-dfusers = load_df_excel('','SIG_Users')
-ekko = load_df_excel('scripts', 'ekko_b')
-ekpo = load_df_excel('scripts', 'ekpo_b')
-eban = load_df_excel('scripts', 'eban_b')
+# dfMARD = load_df_excel('scripts', 'mard_b')
+# dfMB52 = load_df_excel('scripts', 'mb52_b')
+# dfusers = load_df_excel('','SIG_Users')
+# ekko = load_df_excel('scripts', 'ekko_b')
+# ekpo = load_df_excel('scripts', 'ekpo_b')
+# eban = load_df_excel('scripts', 'eban_b')
+dfMARD = "https://raw.githubusercontent.com/iCreamble/AlmoxAPP/main/Dados/mard_base.xlsx"
+dfMB52 = "https://raw.githubusercontent.com/iCreamble/AlmoxAPP/main/Dados/mb52_base.xlsx"
+dfusers = "https://raw.githubusercontent.com/iCreamble/AlmoxAPP/main/Dados/SIG_Users.xlsx"
+ekko = "https://raw.githubusercontent.com/iCreamble/AlmoxAPP/main/Dados/ekko_base.xlsx"
+ekpo = "https://raw.githubusercontent.com/iCreamble/AlmoxAPP/main/Dados/ekpo_base.xlsx"
+eban = "https://raw.githubusercontent.com/iCreamble/AlmoxAPP/main/Dados/eban_base.xlsx"
+
 
 pedidos = juntar_ekpo_ekko(ekko, ekpo)
 
