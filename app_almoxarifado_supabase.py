@@ -20,7 +20,7 @@ st.set_page_config(page_title="Gestão de Almoxarifado", page_icon="📦", layou
 
 import xml.etree.ElementTree as ET
 
-
+#a
 
 @st.cache_data
 def juntar_ekpo_ekko(ekko, ekpo):
