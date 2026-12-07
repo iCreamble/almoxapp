@@ -1198,6 +1198,23 @@ def agreg_batches(dfmerge):
                     .reset_index()
                 )
 
+@st.cache_data
+def query_reserva():
+    return query_df("""select item_sku, sum(qtd_reservada) as qtd_reservada from (select reql.item_sku, sum(reql.quantity_issued) as qtd_reservada
+                from requests req
+                left join request_lines reql on req.id = reql.request_id
+                where 1=1 and req.active = 1
+                and finish_sep_at is not null
+                and sap_at is null
+                group by reql.item_sku
+                union all
+                select reql.item_sku, sum(reql.quantity_requested) as qtd_reservada
+                from requests req
+                left join request_lines reql on req.id = reql.request_id
+                where 1=1 and req.active = 1
+                and finish_sep_at is null
+                and sap_at is null
+                group by reql.item_sku) AS reservas group by item_sku""")
 
 
 init_db()
@@ -1237,28 +1254,15 @@ dfmerge = dfmerge[['Material', 'Material Description', 'Plant', 'Storage Locatio
 dfmerge['Material'] = dfmerge['Material'].dropna().astype(float).astype("Int64").astype(str)
 dfmerge['Material Description'] = dfmerge['Material Description'].str.upper()
 
-dfreserva = query_df("""select item_sku, sum(qtd_reservada) as qtd_reservada from (select reql.item_sku, sum(reql.quantity_issued) as qtd_reservada
-                from requests req
-                left join request_lines reql on req.id = reql.request_id
-                where 1=1 and req.active = 1
-                and finish_sep_at is not null
-                and sap_at is null
-                group by reql.item_sku
-                union all
-                select reql.item_sku, sum(reql.quantity_requested) as qtd_reservada
-                from requests req
-                left join request_lines reql on req.id = reql.request_id
-                where 1=1 and req.active = 1
-                and finish_sep_at is null
-                and sap_at is null
-                group by reql.item_sku) AS reservas group by item_sku""")
+dfreserva = query_reserva()
+
 dfmerge = pd.merge(
     dfmerge,
     dfreserva,
     left_on=['Material'],
     right_on=['item_sku'],
-    how='left'
-)
+    how='left')
+
 dfmerge = dfmerge.drop(columns=['item_sku'])
 
 dfmerge2 = dfmerge.copy()
